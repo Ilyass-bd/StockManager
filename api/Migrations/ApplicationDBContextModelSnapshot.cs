@@ -51,13 +51,13 @@ namespace api.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "67f2287e-3d9a-458e-9ba7-e5baf193fe71",
+                            Id = "f81b7aad-25a3-4f1d-8c7a-4f255b600433",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
-                            Id = "5d8fabdf-3ab9-4e13-8113-754fccec14d0",
+                            Id = "8f56d1a3-2138-4507-9ced-83e43f2f0843",
                             Name = "User",
                             NormalizedName = "USER"
                         });
