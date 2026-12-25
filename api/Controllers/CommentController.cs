@@ -6,6 +6,7 @@ using api.Dtos.Comment;
 using api.Interfaces;
 using api.Mappers;
 using api.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -55,6 +56,7 @@ namespace api.Controllers
             return Ok(comment.ToCommentDto());
         }
 
+        [Authorize]
         [HttpPost("{stockId:int}")]
         public async Task<IActionResult> Create([FromRoute] int stockId, CreateCommentDto commentDto)
         {
@@ -71,6 +73,7 @@ namespace api.Controllers
             return CreatedAtAction(nameof(GetById), new { id = commentModel.Id }, commentModel.ToCommentDto());
         }
 
+        [Authorize]
         [HttpPut]
         [Route("{id:int}")]
 
@@ -87,6 +90,7 @@ namespace api.Controllers
             return Ok(comment.ToCommentDto());
         }
 
+        [Authorize]
         [HttpDelete]
         [Route("{id:int}")]
 

@@ -53,6 +53,7 @@ namespace api.Controllers
             return Ok(stock.ToStockDto());
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateStockRequestDto stockDto)
         {
@@ -64,6 +65,7 @@ namespace api.Controllers
             return CreatedAtAction(nameof(GetById), new { id = stockModel.Id }, stockModel.ToStockDto());
         }
 
+        [Authorize]
         [HttpPut("{id:int}")]
 
         public async Task<IActionResult> Update([FromRoute] int id, [FromBody] UpdateStockRequestDto updateDto)
@@ -80,6 +82,7 @@ namespace api.Controllers
             return Ok(stockModel.ToStockDto());
         }
 
+        [Authorize]
         [HttpDelete]
         [Route("{id:int}")]
 

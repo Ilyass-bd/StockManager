@@ -49,16 +49,16 @@ Then open http://localhost:5150/swagger.
 | POST | `/api/account/login` | Sign in | No |
 | GET | `/api/stock` | List stocks | Yes |
 | GET | `/api/stock/{id}` | One stock | No |
-| POST | `/api/stock` | Add a stock | No |
-| PUT | `/api/stock/{id}` | Update a stock | No |
-| DELETE | `/api/stock/{id}` | Delete a stock | No |
+| POST | `/api/stock` | Add a stock | Yes |
+| PUT | `/api/stock/{id}` | Update a stock | Yes |
+| DELETE | `/api/stock/{id}` | Delete a stock | Yes |
 | GET | `/api/comment` | List comments | No |
 | GET | `/api/comment/{id}` | One comment | No |
-| POST | `/api/comment/{stockId}` | Comment on a stock | No |
-| PUT | `/api/comment/{id}` | Edit a comment | No |
-| DELETE | `/api/comment/{id}` | Delete a comment | No |
+| POST | `/api/comment/{stockId}` | Comment on a stock | Yes |
+| PUT | `/api/comment/{id}` | Edit a comment | Yes |
+| DELETE | `/api/comment/{id}` | Delete a comment | Yes |
 | GET | `/api/controller` | Your portfolio | Yes |
 | POST | `/api/controller?symbol=ABC` | Add a stock to your portfolio | Yes |
 | DELETE | `/api/controller?symbol=ABC` | Remove a stock from your portfolio | Yes |
 
-This is a learning project, not ready for production: several routes that change data are still open.
+This is a learning project: any signed-in user can edit or delete any stock or comment, since there are no role or ownership checks yet.
